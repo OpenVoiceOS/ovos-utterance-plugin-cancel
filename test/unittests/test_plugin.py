@@ -29,6 +29,11 @@ class TestNevermindPlugin(unittest.TestCase):
         self.assertEqual(utterances, [])
         self.assertTrue(ctx.get("canceled"))
 
+    def test_cancel_context_carries_both_key_forms(self) -> None:
+        _, ctx = self.plugin.transform(["cancel that"], {"lang": "en-US"})
+        self.assertEqual(ctx, {"canceled": True, "cancel_reason": "stop_word",
+                               "cancel_word": "cancel that"})
+
     def test_cancel_word_in_context(self) -> None:
         _, ctx = self.plugin.transform(["cancel that"], {"lang": "en-US"})
         self.assertEqual(ctx.get("cancel_word"), "cancel that")

@@ -73,8 +73,8 @@ class NevermindPlugin(UtteranceTransformer):
 
     Cancel phrases are loaded from ``locale/<lang>/cancel.voc`` and
     matched against the tail of each utterance.  On a match the utterance
-    list is cleared and ``{"canceled": True, "cancel_word": <phrase>}`` is
-    added to the context dict so downstream components can react.
+    list is cleared and ``{"canceled": True, "cancel_reason": "stop_word",
+    "cancel_word": <phrase>}`` is added to the context dict.
     """
 
     def __init__(self, name: str = "ovos-utterance-cancel", priority: int = 15) -> None:
@@ -135,7 +135,8 @@ class NevermindPlugin(UtteranceTransformer):
         Returns:
             A 2-tuple of ``(utterances, extra_context)``.  When a cancel phrase
             is matched, *utterances* is empty and *extra_context* contains
-            ``{"canceled": True, "cancel_word": <phrase>}``.  Otherwise the
+            ``{"canceled": True, "cancel_reason": "stop_word",
+            "cancel_word": <phrase>}``.  Otherwise the
             original utterances are returned unchanged with an empty dict.
         """
         lang = _resolve_lang(context)
@@ -145,5 +146,7 @@ class NevermindPlugin(UtteranceTransformer):
                 if any(utterance.startswith(p) for p in blacklist):
                     continue
                 if utterance.endswith(nevermind):
-                    return [], {"canceled": True, "cancel_word": nevermind}
+                    # cancel_reason is the OVOS-TRANSFORM-1 §8.1 key; cancel_word is the older one
+                    return [], {"canceled": True, "cancel_reason": "stop_word",
+                                "cancel_word": nevermind}
         return utterances, {}
