@@ -15,7 +15,7 @@ pip install ovos-utterance-plugin-cancel
 
 ## How it works
 
-The plugin runs before skill matching. It checks whether the end of the utterance matches any phrase from `locale/<lang>/cancel.intent`. On a match, it returns an empty utterance list with context `{"canceled": True, "cancel_word": "<phrase>"}`.
+The plugin runs before skill matching. It checks whether the end of the utterance matches any phrase from `locale/<lang>/cancel.intent`. On a match, it returns an empty utterance list with context `{"canceled": True, "cancel_reason": "stop_word", "cancel_word": "<phrase>"}`. `cancel_reason` is the OVOS-TRANSFORM-1 §8.1 key; `cancel_word` holds the matched phrase.
 
 The plugin selects the language automatically with `langcodes.closest_match`. Phrases support bracket-expansion syntax, for example `cancel (it|that)`.
 
