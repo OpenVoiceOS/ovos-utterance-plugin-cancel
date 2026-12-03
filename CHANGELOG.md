@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.5a1](https://github.com/OpenVoiceOS/ovos-utterance-plugin-cancel/tree/0.3.5a1) (2026-12-03)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-utterance-plugin-cancel/compare/0.3.4a2...0.3.5a1)
+
+**Merged pull requests:**
+
+- fix: send cancel\_reason with the cancel signal [\#54](https://github.com/OpenVoiceOS/ovos-utterance-plugin-cancel/pull/54) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.4a2](https://github.com/OpenVoiceOS/ovos-utterance-plugin-cancel/tree/0.3.4a2) (2026-09-29)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-utterance-plugin-cancel/compare/0.3.4a1...0.3.4a2)
