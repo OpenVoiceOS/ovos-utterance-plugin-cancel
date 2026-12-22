@@ -223,9 +223,21 @@ class TestNevermindPluginLocales(unittest.TestCase):
     def test_pt_pt_passthrough(self) -> None:
         self._assert_passes("liga a luz", "pt-PT")
 
+    def test_sv_se_cancel(self) -> None:
+        self._assert_cancels("glöm det", "sv-SE")
+
+    def test_sv_se_passthrough(self) -> None:
+        self._assert_passes("tänd lampan", "sv-SE")
+
+    def test_sv_se_cancel_at_tail(self) -> None:
+        self._assert_cancels("sätt ett larm klockan sju glöm det", "sv-SE")
+
+    def test_sv_se_blacklist_vetoes(self) -> None:
+        self._assert_passes("vad betyder glöm det", "sv-SE")
+
     def test_all_locales_have_cancel_words(self) -> None:
         for lang in ("ca-ES", "da-DK", "de-DE", "en-US", "es-ES",
-                     "fr-FR", "gl-ES", "it-IT", "nl-NL", "pt-BR", "pt-PT"):
+                     "fr-FR", "gl-ES", "it-IT", "nl-NL", "pt-BR", "pt-PT", "sv-SE"):
             words = self.plugin.get_cancel_words(lang)
             self.assertGreater(len(words), 0, f"No cancel words loaded for {lang}")
 
