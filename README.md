@@ -1,65 +1,95 @@
 # ovos-utterance-plugin-cancel
 
-[![PyPI](https://img.shields.io/pypi/v/ovos-utterance-plugin-cancel)](https://pypi.org/project/ovos-utterance-plugin-cancel/)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+<!-- agent-hint
+covers: what the plugin does, install, configuration, one Python example
+source: ovos_utterance_plugin_cancel/__init__.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-This is an [OpenVoiceOS](https://openvoiceos.org) utterance transformer plugin. It cancels an utterance when the user says a cancel or "nevermind" phrase at the end.
+An [OpenVoiceOS](https://openvoiceos.org) utterance transformer plugin.
+It drops a command when the transcribed text ends with a cancel phrase, such as "nevermind that".
+No skill gets the command.
 
-**Example:** for the phrase *"Hey Mycroft, can you tell me the weather in… ugh, nevermind that"*, the plugin drops the utterance, and no skill fires.
+For example, "can you tell me the...ummm...oh, nevermind that" ends with "nevermind that".
+The assistant plays the cancel sound and runs no intent.
 
-## Installation
+## Install
 
 ```bash
-pip install ovos-utterance-plugin-cancel
+uv pip install --prerelease=allow ovos-utterance-plugin-cancel
 ```
 
-## How it works
+The option is necessary because the stable release 0.2.8 registers under the entry point group `ovos.utterance.transformer`.
+`ovos-plugin-manager` 2.2.0 and later read the group `opm.transformer.text`, so they do not load that release.
 
-The plugin runs before skill matching. It checks whether the end of the utterance matches any phrase from `locale/<lang>/cancel.intent`. On a match, it returns an empty utterance list with context `{"canceled": True, "cancel_reason": "stop_word", "cancel_word": "<phrase>"}`. `cancel_reason` is the OVOS-TRANSFORM-1 §8.1 key; `cancel_word` holds the matched phrase.
-
-The plugin selects the language automatically with `langcodes.closest_match`. Phrases support bracket-expansion syntax, for example `cancel (it|that)`.
-
-## Supported languages
-
-`ca-ES` · `da-DK` · `de-DE` · `en-US` · `es-ES` · `fr-FR` · `gl-ES` · `it-IT` · `nl-NL` · `pt-BR` · `pt-PT`
-
-To add a language, create `ovos_utterance_plugin_cancel/locale/<lang>/cancel.intent` with one phrase per line.
+Run the command in the environment that runs OpenVoiceOS, then restart `ovos-core`.
 
 ## Configuration
 
-This plugin is **enabled by default** in `ovos-config` alongside the other standard utterance transformers:
+The plugin loads when its entry point name is in the `utterance_transformers` section of `mycroft.conf`.
 
 ```json
-"utterance_transformers": {
-    "ovos-utterance-normalizer": {},
-    "ovos-utterance-plugin-cancel": {},
-    "ovos-utterance-corrections-plugin": {}
+{
+  "utterance_transformers": {
+    "ovos-utterance-cancel-plugin": {}
+  }
 }
 ```
 
-To disable it, add `"enable": false` to your config:
+The key is `ovos-utterance-cancel-plugin`.
+It is not the package name.
 
-```json
-"utterance_transformers": {
-    "ovos-utterance-plugin-cancel": {"enable": false}
-}
+| Key | Default | Effect |
+| :--- | :--- | :--- |
+| `active` | `true` | `false` stops the load of the plugin. |
+
+The plugin reads no key of its own.
+
+The default `mycroft.conf` of `ovos-config` 3.5.1a1 and later has this entry.
+The default of `ovos-config` 2.1.1 has the key `ovos-utterance-plugin-cancel`, which matches no entry point.
+With that release, add the entry above to your `mycroft.conf`.
+
+## Example
+
+The plugin also works from Python.
+
+```python
+from ovos_utterance_plugin_cancel import NevermindPlugin
+
+plugin = NevermindPlugin()
+print(plugin.transform(["cancel that"], {"lang": "en-US"}))
+print(plugin.transform(["turn on the lights"], {"lang": "en-US"}))
 ```
 
-## Development
-
-```bash
-git clone https://github.com/OpenVoiceOS/ovos-utterance-plugin-cancel
-cd ovos-utterance-plugin-cancel
-uv pip install -e ".[dev]"
-uv run pytest test/ -v --cov=ovos_utterance_plugin_cancel
+```text
+([], {'canceled': True, 'cancel_reason': 'stop_word', 'cancel_word': 'cancel that'})
+(['turn on the lights'], {})
 ```
 
-## Related projects
+## Documentation
 
-- [OpenVoiceOS/ovos-utterance-normalizer](https://github.com/OpenVoiceOS/ovos-utterance-normalizer): normalizes utterances before this plugin runs
-- [OpenVoiceOS/ovos-utterance-corrections-plugin](https://github.com/OpenVoiceOS/ovos-utterance-corrections-plugin): corrects utterances after this plugin runs
+| Page | What you get there |
+| :--- | :--- |
+| [Matching](docs/matching.md) | which utterances the plugin drops, what occurs next, and the known limits |
+| [Languages](docs/languages.md) | the supported languages, with a cancel phrase for each |
+| [Python API](docs/python.md) | the class, its methods and the context keys it reads |
+| [OVOS technical manual: Utterance Transformers](https://openvoiceos.github.io/beta-technical-manual/utterance-transformers/) | how utterance transformers work in OpenVoiceOS |
+
+## Related plugins
+
+- [ovos-utterance-normalizer](https://github.com/OpenVoiceOS/ovos-utterance-normalizer) normalizes utterances.
+- [ovos-utterance-corrections-plugin](https://github.com/OpenVoiceOS/ovos-utterance-corrections-plugin) applies corrections to utterances.
+
+[Position in the chain](docs/matching.md#position-in-the-chain) tells you the order in which these plugins run.
 
 ## Credits
 
-- [@penrods](https://github.com/MycroftAI/mycroft-core/pull/1274): original Mycroft PR
-- [NeonGecko](https://github.com/NeonGeckoCom/neon-utterance-plugin-cancel): original plugin
+- penrods: the [proposal in mycroft-core](https://github.com/MycroftAI/mycroft-core/pull/1274)
+- [NeonGecko](https://github.com/NeonGeckoCom/neon-utterance-plugin-cancel): the original plugin
+
+## License
+
+The package metadata states Apache-2.0. See [LICENSE](LICENSE).
+The source file `ovos_utterance_plugin_cancel/__init__.py` also carries a redistribution notice of Neongecko.com Inc.
