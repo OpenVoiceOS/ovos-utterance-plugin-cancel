@@ -1,7 +1,6 @@
-(cancela|cancelar|esquecer|anular) (ordem|comando|isso)
+(cancela|cancelar|esquece|esquecer|anular) (ordem|comando|isso)
 (cancela|cancelar|esquece|esquecer|anular) (a|o) (ultima|ultimo) (ordem|comando)
 (cancela|cancelar|esquece|esquecer|anular) (ultima|ultimo|esse|este|esta) (ordem|comando)
-(esquece|cancela|cancelar)
 (ignora|ignorar) (o|a) (ultima|ultimo) (ordem|comando)
 (ignora|ignorar) (ultima|ultimo|esse|este|esta) (ordem|comando)
 não (importa|executar)

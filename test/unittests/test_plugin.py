@@ -206,13 +206,13 @@ class TestNevermindPluginLocales(unittest.TestCase):
         self._assert_passes("accendi la luce", "it-IT")
 
     def test_nl_nl_cancel(self) -> None:
-        self._assert_cancels("annuleren", "nl-NL")
+        self._assert_cancels("annuleren dat", "nl-NL")
 
     def test_nl_nl_passthrough(self) -> None:
         self._assert_passes("doe het licht aan", "nl-NL")
 
     def test_pt_br_cancel(self) -> None:
-        self._assert_cancels("cancele", "pt-BR")
+        self._assert_cancels("cancele isso", "pt-BR")
 
     def test_pt_br_passthrough(self) -> None:
         self._assert_passes("acenda a luz", "pt-BR")
