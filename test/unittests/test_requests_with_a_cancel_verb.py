@@ -29,7 +29,7 @@ REQUESTS = [
     ("pt-PT", "cancela o meu alarme"),
     ("pt-PT", "quero cancelar"),
     ("pt-PT", "cancelar"),
-    ("pt-PT", "diz-me quando alguém se esquece"),
+    ("pt-PT", "a minha avó às vezes esquece"),
     ("pt-BR", "cancele o meu alarme"),
     ("pt-BR", "quero que você cancele"),
     ("pt-BR", "cancele"),
