@@ -33,6 +33,8 @@ When no candidate matches, the plugin returns the list without a change.
 
 ## Examples
 
+The table shows the result of this plugin alone.
+
 | Language | Utterance | Result |
 | :--- | :--- | :--- |
 | `en-US` | `can you tell me the...ummm...oh, nevermind that` | dropped |
@@ -53,7 +55,7 @@ When no candidate matches, the plugin returns the list without a change.
 The plugin compares the characters of the text as they are.
 
 - A capital letter in the text does not match a small letter in the list.
-- A final period stops the match.
+- A final period stops the match. With its default settings, the normalizer removes the punctuation at the end of the text. When it runs before this plugin, "cancel that." is dropped. See [Position in the chain](#position-in-the-chain).
 - A veto opening also matches a longer first word, such as "saying" for "say".
 - The `de-DE` phrase "vergiss Befehl" matches only text with the same capital letter.
 
@@ -73,11 +75,13 @@ It sends these bus messages.
 | Message | Data |
 | :--- | :--- |
 | `mycroft.audio.play_sound` | `uri`: the cancel sound |
-| `ovos.utterance.cancelled` | with `ovos-core` 3.3.0a1 and later: `cancel_reason` and `cancel_by` |
+| `ovos.utterance.cancelled` | with `ovos-core` 2.5.10a1 and later: `cancel_reason` and `cancel_by` |
 | `ovos.utterance.handled` | marks the end of the utterance |
 
 The cancel sound is the value of `cancel` in the `sounds` section of `mycroft.conf`.
-Without that key, `ovos-core` uses `snd/cancel.mp3`.
+Without that key, `ovos-core` asks for `snd/cancel.mp3`.
+`ovos-audio` does not include that file, so a default install plays no sound.
+To hear a sound, set `cancel` in the `sounds` section to the path of an audio file.
 
 `cancel_by` is `ovos-utterance-cancel`, the name of the plugin object.
 This name is different from the entry point name that you put in `mycroft.conf`.
@@ -90,10 +94,10 @@ The order of the three depends on the `ovos-core` release.
 
 | `ovos-core` | Order | Text that this plugin tests |
 | :--- | :--- | :--- |
-| 3.3.0a1 and later | the lowest priority number runs first | the output of the normalizer and the corrections plugin |
-| 2.1.1 | the highest priority number runs first | the text before these two plugins change it |
+| 2.5.5a2 and later | the lowest priority number runs first | the output of the normalizer and the corrections plugin |
+| 2.5.5a1 and earlier, 2.1.1 included | the highest priority number runs first | the text before these two plugins change it |
 
-With `ovos-core` 3.3.0a1 and later, an `order` list in the section replaces the priority order.
+With `ovos-core` 2.5.5a2 and later, an `order` list in the section replaces the priority order.
 A plugin that is not in the list does not run.
 
 ```json

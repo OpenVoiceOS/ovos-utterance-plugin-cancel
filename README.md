@@ -13,7 +13,8 @@ It drops a command when the transcribed text ends with a cancel phrase, such as 
 No skill gets the command.
 
 For example, "can you tell me the...ummm...oh, nevermind that" ends with "nevermind that".
-The assistant plays the cancel sound and runs no intent.
+The assistant runs no intent.
+It plays a cancel sound when you configure one: see [The result of a match](docs/matching.md#the-result-of-a-match).
 
 ## Install
 
