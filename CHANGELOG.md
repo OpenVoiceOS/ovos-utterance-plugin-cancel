@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.5a2](https://github.com/OpenVoiceOS/ovos-utterance-plugin-cancel/tree/0.3.5a2) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-utterance-plugin-cancel/compare/0.3.5a1...0.3.5a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#61](https://github.com/OpenVoiceOS/ovos-utterance-plugin-cancel/pull/61) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.5a1](https://github.com/OpenVoiceOS/ovos-utterance-plugin-cancel/tree/0.3.5a1) (2026-12-03)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-utterance-plugin-cancel/compare/0.3.4a2...0.3.5a1)
